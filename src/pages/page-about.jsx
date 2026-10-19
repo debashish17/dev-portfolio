@@ -267,7 +267,7 @@ function AboutScene1({ build, exit, mx, my }) {
           <div className="label">FIELD</div>
           <div>B.TECH COMPUTER SCIENCE</div>
           <div className="label">ACTIVE</div>
-          <div>2022 — PRESENT</div>
+          <div>2022 — 2026</div>
         </div>
 
         <div style={{
@@ -307,7 +307,7 @@ function AboutScene2({ enter, exit }) {
   const edu = [
     { year: '2019', period: '2017 — 2019', school: 'ST. THERESA ENGLISH', level: 'ICSE · X', color: 'var(--ochre)' },
     { year: '2021', period: '2019 — 2021', school: 'ODM PUBLIC SCHOOL', level: 'CBSE · XII', color: 'var(--ink)' },
-    { year: '2022—', period: '2022 — PRESENT', school: 'VIT-AP UNIVERSITY', level: 'B.TECH CSE', color: 'var(--red)' },
+    { year: '2026', period: '2022 — 2026', school: 'VIT-AP UNIVERSITY', level: 'B.TECH CSE', color: 'var(--red)' },
   ];
 
   return (
@@ -426,7 +426,7 @@ function AboutScene3({ enter, isMobile }) {
       visibility,
     }}>
       <div style={{ marginBottom: 40 }}>
-        <SectionMarker num="II.B" label="CURRENT POST" />
+        <SectionMarker num="II.B" label="EXPERIENCE" />
       </div>
 
       <div style={{
@@ -452,7 +452,7 @@ function AboutScene3({ enter, isMobile }) {
             borderTop: '60px solid var(--red)',
             borderLeft: '60px solid transparent',
           }} />
-          <div className="label" style={{ color: 'var(--red)' }}>FEB 2026 — PRESENT</div>
+          <div className="label" style={{ color: 'var(--red)' }}>FEB 2026 — OCT 2026</div>
           <div className="display" style={{ fontSize: 'clamp(32px, 4vw, 58px)', marginTop: 12, marginBottom: 8, lineHeight: 0.95 }}>
             RBP FINIVIS
           </div>
