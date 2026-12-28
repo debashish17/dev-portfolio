@@ -11,9 +11,9 @@ export const useRoute = () => useContext(RouteContext);
 // Mirrors the CSS 768px breakpoint. Pages historically carried their own copy
 // of this hook; new code imports this one so there is a single definition.
 export function useIsMobile() {
-  const [mobile, setMobile] = useState(() => window.innerWidth < 768);
+  const [mobile, setMobile] = useState(() => window.innerWidth <= 768);
   useEffect(() => {
-    const handle = () => setMobile(window.innerWidth < 768);
+    const handle = () => setMobile(window.innerWidth <= 768);
     window.addEventListener('resize', handle);
     return () => window.removeEventListener('resize', handle);
   }, []);

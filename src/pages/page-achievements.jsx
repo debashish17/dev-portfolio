@@ -38,14 +38,9 @@ export default function AchievementsPage() {
   return (
     <div className="paper-bg" style={{
       position: 'absolute', inset: 0,
-      overflow: isMobile ? 'auto' : 'hidden',
+      overflow: 'hidden',
     }}>
       <div className="grid-overlay" />
-
-      {/* Header */}
-      <div className="achievements-page-header" style={{ position: 'absolute', top: 'var(--pad-y)', left: 'var(--pad-x)', zIndex: 5 }}>
-        <div className="label folio-kicker">FOLIO № IV · HONOURS</div>
-      </div>
 
       {/* Background propaganda rays from top-right */}
       <motion.div className="achievements-rays" style={{
@@ -72,8 +67,8 @@ export default function AchievementsPage() {
       <motion.div className="achievements-medal" style={{
         position: 'absolute',
         top: '50%', left: '50%',
-        width: 440, height: 440,
-        marginLeft: -220, marginTop: -220,
+        width: 'var(--medal)', height: 'var(--medal)',
+        marginLeft: 'calc(var(--medal) / -2)', marginTop: 'calc(var(--medal) / -2)',
         transform: medalParallax,
         pointerEvents: 'none',
       }}>
@@ -87,7 +82,7 @@ export default function AchievementsPage() {
         }} />
         {/* Star */}
         <svg viewBox="0 0 100 100" style={{
-          position: 'absolute', inset: 30,
+          position: 'absolute', inset: '7%',
           animation: 'spinSlow 120s linear infinite',
         }}>
           <g transform="translate(50 50)">
@@ -102,10 +97,10 @@ export default function AchievementsPage() {
             ))}
             <circle r="32" fill="var(--cream)" />
             <circle r="32" fill="none" stroke="var(--ink)" strokeWidth="2" />
-            <text textAnchor="middle" y="-4" fontFamily="Archivo Black" fontSize="14" fill="var(--ink)" fontWeight="900">
+            <text textAnchor="middle" y="-3" fontFamily="Archivo Black" fontSize="9.5" fill="var(--ink)" fontWeight="900">
               HONOURS
             </text>
-            <text textAnchor="middle" y="14" fontFamily="Bodoni Moda" fontStyle="italic" fontSize="22" fill="var(--red)" fontWeight="900">
+            <text textAnchor="middle" y="11" fontFamily="Bodoni Moda" fontStyle="italic" fontSize="10.5" fill="var(--red)" fontWeight="900">
               MMXXVI
             </text>
           </g>
@@ -134,18 +129,14 @@ export default function AchievementsPage() {
         </div>
       </div>
 
+      {/* Content scrolls over the fixed artwork; when it fits, it centres. */}
+      <div className="achievements-scroll">
+      <div className="achievements-page-header">
+        <div className="label folio-kicker">FOLIO № IV · HONOURS</div>
+      </div>
+
       {/* Achievement cards — left and right */}
-      <div className="achievements-grid" style={{
-        position: isMobile ? 'relative' : 'absolute',
-        inset: isMobile ? 'auto' : 0,
-        display: 'grid',
-        gridTemplateColumns: isMobile ? '1fr' : '1fr 440px 1fr',
-        alignItems: isMobile ? 'start' : 'center',
-        padding: isMobile ? '100px 36px 80px 24px' : '0 var(--pad-x)',
-        gap: isMobile ? 56 : 32,
-        overflowY: 'visible',
-        overflowX: 'visible',
-      }}>
+      <div className="achievements-grid">
         {/* Left card: 1st place */}
         <AchievementCard
           a={ACHIEVEMENTS[0]}
@@ -156,7 +147,7 @@ export default function AchievementsPage() {
           isMobile={isMobile}
         />
 
-        {!isMobile && <div />} {/* center spacer for medal — desktop only */}
+        <div className="achievements-spacer" /> {/* room for the medal; hidden with it */}
 
         {/* Right card: 2nd place */}
         <AchievementCard
@@ -169,13 +160,8 @@ export default function AchievementsPage() {
         />
       </div>
 
-      {/* Bottom strip - quote — hidden on mobile (cards scroll past it) */}
-      <div className="achievements-bottom" style={{
-        position: 'absolute',
-        bottom: 'var(--pad-y)', left: 'var(--pad-x)', right: 'var(--pad-x)',
-        display: isMobile ? 'none' : 'flex',
-        justifyContent: 'space-between', alignItems: 'flex-end',
-      }}>
+      {/* Bottom strip - quote — hidden on mobile */}
+      <div className="achievements-bottom">
         <div style={{
           fontFamily: 'Bodoni Moda, serif',
           fontStyle: 'italic',
@@ -196,6 +182,7 @@ export default function AchievementsPage() {
           </div>
         </div>
       </div>
+      </div>
     </div>
   );
 }
@@ -208,7 +195,8 @@ function AchievementCard({ a, align, rotate, isHovered, onHover, isMobile }) {
       onMouseLeave={() => onHover(false)}
       style={{
         justifySelf: isMobile ? 'stretch' : (align === 'right' ? 'flex-end' : 'flex-start'),
-        width: isMobile ? '100%' : 380,
+        width: '100%',
+        maxWidth: isMobile ? 'none' : 380,
         position: 'relative',
         transformStyle: 'preserve-3d',
         transform: isMobile ? 'none' : `rotate(${isHovered ? 0 : rotate}deg) translateY(${isHovered ? -8 : 0}px) translateZ(${isHovered ? 40 : 0}px)`,
@@ -255,7 +243,7 @@ function AchievementCard({ a, align, rotate, isHovered, onHover, isMobile }) {
           {a.place}
         </div>
 
-        <div className="label" style={{ marginTop: isMobile ? 8 : 12, color: a.color }}>· PLACE ·</div>
+        <div className="label" style={{ marginTop: isMobile ? 14 : 12, marginLeft: isMobile ? 0 : 28, color: a.color }}>· PLACE ·</div>
         <div className="display" style={{
           fontSize: 24,
           marginTop: 12,
