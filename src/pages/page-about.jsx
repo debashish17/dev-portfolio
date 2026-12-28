@@ -417,7 +417,7 @@ function EduCard({ enter, exit, e, i }) {
 }
 
 // Scene 3: Current Experience
-// Callout slides in from the left, stat blocks from the right in stagger.
+// The card slides in from the left, a disc behind it from the right.
 // Final scene — no exit.
 function AboutScene3({ enter, isMobile }) {
   const visibility = useTransform(enter, (v) => (v <= 0.001 ? 'hidden' : 'visible'));
@@ -440,15 +440,25 @@ function AboutScene3({ enter, isMobile }) {
 
       <div style={{
         display: 'grid',
-        gridTemplateColumns: '1fr 1.05fr',
-        gap: 40,
-        alignItems: 'center',
-        maxWidth: 1400,
+        gridTemplateColumns: 'minmax(0, 860px)',
+        position: 'relative',
       }} className="about-exp-grid">
-        {/* Left: the employer — licence, role, stack */}
+        {/* Decorative disc, sliding in behind the card from the right */}
+        {!isMobile && (
+          <motion.div aria-hidden="true" style={{
+            position: 'absolute',
+            left: 640, top: '50%',
+            width: 'min(44vh, 34vw)', height: 'min(44vh, 34vw)',
+            marginTop: 'calc(min(44vh, 34vw) / -2)',
+            borderRadius: '50%',
+            background: 'var(--red)',
+            transform: statsTransform,
+          }} />
+        )}
+        {/* The employer, role and stack */}
         <motion.div className="about-exp-left" style={{
           position: 'relative',
-          padding: isMobile ? '28px 20px' : '40px 36px',
+          padding: isMobile ? '28px 20px' : '48px 52px',
           background: 'var(--ink)',
           color: 'var(--cream)',
           transform: isMobile ? 'none' : calloutTransform,
@@ -466,80 +476,13 @@ function AboutScene3({ enter, isMobile }) {
             RBP FINIVIS
           </div>
           <div className="label" style={{ color: 'var(--ochre)', marginBottom: 16 }}>
-            FULL-STACK DEVELOPER · FULL-TIME · REMOTE
+            FULL-STACK DEVELOPER · INTERNSHIP, THEN FULL-TIME · ON-SITE
           </div>
-          <div className="mono" style={{ fontSize: 10, opacity: 0.65, marginBottom: 16, letterSpacing: '0.08em' }}>
-            RBI-LICENSED FFMC · CHG. FFMC 0297/2023
+          <div style={{ fontSize: isMobile ? 14 : 17, lineHeight: 1.6, opacity: 0.88, maxWidth: 640 }}>
+            Worked on Mego Forex, a platform with eight financial services, in{' '}
+            <strong>React, TypeScript, NestJS and PostgreSQL</strong>: REST APIs and
+            database design, live forex rates, payment gateways and KYC verification.
           </div>
-          <div style={{ fontSize: 13.5, lineHeight: 1.6, opacity: 0.85 }}>
-            I built and maintained the production forex stack in <strong>React + NestJS + PostgreSQL</strong> —
-            integrating live rate vendors, payment gateways and third-party forex data
-            providers, and designed REST APIs and schemas for real-time transaction
-            workflows. Regulated money movement, so correctness and auditability
-            outranked cleverness.
-          </div>
-          <div className="mono" style={{ fontSize: 10, marginTop: 20, color: 'var(--ochre)', letterSpacing: '0.14em' }}>
-            TWO PRODUCTS IN PRODUCTION →
-          </div>
-        </motion.div>
-
-        {/* Right: the two shipped products, both publicly reachable */}
-        <motion.div className="about-exp-right" style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 16,
-          transform: isMobile ? 'none' : statsTransform,
-        }}>
-          {[
-            {
-              name: 'MEGOFOREX',
-              tag: 'CONSUMER · REGULATED',
-              body: 'Eight services in one checkout — remittance, currency exchange, forex cards, insurance, SIM, visa, education loans, trade. Rate locking over live market feeds, in-flow video KYC, one tracked reference per order, and automatic RBI annual-limit enforcement.',
-              url: 'https://www.megoforex.com/',
-              c: 'var(--red)',
-            },
-            {
-              name: 'WHITE-LABEL PLATFORM',
-              tag: 'PLATFORM · MULTI-TENANT',
-              body: 'The same regulated stack resold to banks and fintechs under their own brand. Six-step self-serve onboarding replaces an enterprise sales cycle — and a live sandbox lets a buyer brand a working copy of their future platform before paying.',
-              url: 'https://www.rbpfinivis.com/',
-              c: 'var(--ochre)',
-            },
-          ].map((prod) => (
-            <div key={prod.name} style={{
-              padding: isMobile ? '18px 18px' : '20px 22px',
-              background: 'var(--cream)',
-              border: '2px solid var(--ink)',
-              boxShadow: `6px 6px 0 ${prod.c}`,
-            }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                <div className="display" style={{ fontSize: 'clamp(19px, 2vw, 26px)', letterSpacing: '-0.02em', lineHeight: 1 }}>
-                  {prod.name}
-                </div>
-                <a
-                  href={prod.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="clickable"
-                  style={{
-                    fontFamily: 'JetBrains Mono, monospace',
-                    fontSize: 10,
-                    fontWeight: 700,
-                    letterSpacing: '0.12em',
-                    padding: '5px 10px',
-                    background: 'var(--ink)',
-                    color: 'var(--cream)',
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                  }}
-                >LIVE ↗</a>
-              </div>
-              <div className="label" style={{ color: prod.c, marginTop: 8, fontSize: 9 }}>{prod.tag}</div>
-              <div style={{ fontSize: 12.5, lineHeight: 1.55, marginTop: 10, opacity: 0.82 }}>
-                {prod.body}
-              </div>
-            </div>
-          ))}
         </motion.div>
       </div>
     </motion.div>
