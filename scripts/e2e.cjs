@@ -88,7 +88,7 @@ const assert = (c, msg) => { if (!c) throw new Error(msg); };
       return r;
     });
 
-    await step('landing: folio, staircase and both exits are present', async () => {
+    await step('landing: folio, staircase and all three exits are present', async () => {
       const r = await js(`({
         folio: !!document.querySelector('.folio'),
         stair: !!document.querySelector('.stair'),
@@ -98,7 +98,7 @@ const assert = (c, msg) => { if (!c) throw new Error(msg); };
       assert(r.folio, 'folio band missing');
       assert(r.stair, 'staircase section missing');
       assert(r.tools === 12, `expected 12 tools in the text fallback, got ${r.tools}`);
-      assert(r.exits.join(',') === 'Work,Studio', `exits ${r.exits}`);
+      assert(r.exits.join(',') === 'Work,Résumé,Studio', `exits ${r.exits}`);
       return r;
     });
 
