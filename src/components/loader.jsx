@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { LogoMark, easeOut, clamp, remap, Triangle, Wedge } from './primitives.jsx';
+import { clamp, remap } from './primitives.jsx';
+import { WatchLoader } from './watch-logo.jsx';
 // Loader - constructivist intro sequence
 // 1. Diagonal red bars sweep
-// 2. Geometric shapes assemble into the logomark
+// 2. The Watch eye opens and looks around
 // 3. Title flashes
 // 4. Curtain pulls away
 
@@ -29,12 +30,11 @@ export default function Loader({ onDone }) {
   }, []);
 
   // Phase 0: bars sweeping in
-  // Phase 1: shapes assembling
+  // Phase 1: eye opening
   // Phase 2: full mark + name
   // Phase 3: peeling away
 
   const peelT = phase === 3 ? remap(progress, 0.85, 1, 0, 1) : 0;
-  const assembleT = clamp(remap(progress, 0.25, 0.55, 0, 1), 0, 1);
   const titleT = clamp(remap(progress, 0.55, 0.75, 0, 1), 0, 1);
   const sweepT = clamp(remap(progress, 0, 0.3, 0, 1), 0, 1);
 
@@ -61,49 +61,13 @@ export default function Loader({ onDone }) {
         ))}
       </div>
 
-      {/* Center mark assembly */}
+      {/* Center mark */}
       <div style={{
         position: 'relative',
         width: 320, height: 320,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        {/* Big circle */}
-        <div style={{
-          position: 'absolute',
-          width: 240, height: 240,
-          borderRadius: '50%',
-          background: 'var(--red)',
-          transform: `scale(${easeOut(assembleT)}) rotate(${(1 - assembleT) * 90}deg)`,
-          opacity: assembleT,
-        }} />
-        {/* Black wedge */}
-        <div style={{
-          position: 'absolute',
-          width: 240, height: 120,
-          background: 'var(--ink)',
-          borderRadius: '240px 240px 0 0',
-          top: 40,
-          transform: `scaleY(${easeOut(assembleT)})`,
-          transformOrigin: 'bottom',
-          opacity: assembleT,
-        }} />
-        {/* Diagonal cream bar */}
-        <div style={{
-          position: 'absolute',
-          width: 280, height: 24,
-          background: 'var(--cream)',
-          transform: `rotate(-22deg) scaleX(${easeOut(clamp(remap(progress, 0.4, 0.6, 0, 1), 0, 1))})`,
-          transformOrigin: 'left',
-          left: 'calc(50% - 140px)',
-        }} />
-        {/* Inner dot */}
-        <div style={{
-          position: 'absolute',
-          width: 32, height: 32,
-          background: 'var(--cream)',
-          borderRadius: '50%',
-          transform: `scale(${easeOut(clamp(remap(progress, 0.5, 0.65, 0, 1), 0, 1))})`,
-        }} />
+        <WatchLoader progress={progress} />
 
         {/* Rotating ring */}
         <div style={{

@@ -771,8 +771,8 @@ html, body {
 
 /* ============================================================
    D.D.B — RESIDENT AI CHAT
-   Constructivist console: hard edges, offset shadows, no radius
-   except the launcher disc.
+   Constructivist console: hard edges, offset shadows, no radius.
+   The launcher is the Speech mark (src/components/speech-mark.jsx).
    ============================================================ */
 
 .ddb-launcher {
@@ -780,34 +780,26 @@ html, body {
   right: clamp(16px, 3vw, 32px);
   bottom: clamp(16px, 3vw, 32px);
   z-index: 300;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  background: var(--cream);
-  box-shadow: 4px 4px 0 var(--red);
+  border: 0;
+  background: none;
   cursor: pointer;
-  transition: transform .22s cubic-bezier(.7,0,.3,1), box-shadow .22s;
+  transition: transform .22s cubic-bezier(.7,0,.3,1);
 }
-.ddb-launcher:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--red); }
-.ddb-launcher.is-open { background: var(--red); box-shadow: 4px 4px 0 var(--ink); }
+.ddb-launcher:hover { transform: translate(-2px, -2px); }
+.ddb-launcher:focus-visible { outline: 3px solid var(--ochre); outline-offset: 4px; }
+.ddb-launcher.is-open {
+  width: 56px;
+  height: 56px;
+  margin: 0 6px 6px 0;
+  background: var(--red);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
 .ddb-launcher-x { font-size: 30px; line-height: 1; color: var(--cream); font-weight: 700; }
-
-.ddb-launcher-ring {
-  position: absolute;
-  inset: -3px;
-  border: 2px solid var(--red);
-  border-radius: 50%;
-  animation: ddbPulse 2.6s ease-out infinite;
-}
-.ddb-launcher.is-open .ddb-launcher-ring { display: none; }
-@keyframes ddbPulse {
-  0%   { transform: scale(1);   opacity: .7; }
-  70%  { transform: scale(1.5); opacity: 0; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
 
 .ddb-launcher-dot {
   position: absolute;
@@ -815,7 +807,6 @@ html, body {
   width: 14px; height: 14px;
   background: var(--ochre);
   border: 2px solid var(--ink);
-  border-radius: 50%;
 }
 
 /* ---- panel ---- */
@@ -852,11 +843,6 @@ html, body {
 .ddb-head-id { display: flex; align-items: center; gap: 8px; }
 .ddb-head-id .display { font-size: 16px; letter-spacing: .02em; }
 .ddb-head-sub { font-size: 8px; letter-spacing: .22em; opacity: .55; }
-.ddb-live {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--red);
-  animation: ddbBlink 1.8s ease-in-out infinite;
-}
 @keyframes ddbBlink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 
 .ddb-close {
@@ -987,7 +973,6 @@ html, body {
 
 /* ---- mobile: full-sheet ---- */
 @media (max-width: 768px) {
-  .ddb-launcher { width: 54px; height: 54px; }
   .ddb-panel {
     right: 8px;
     left: 8px;
@@ -998,7 +983,7 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ddb-launcher-ring, .ddb-live, .ddb-caret { animation: none; }
+  .ddb-caret { animation: none; }
   .ddb-panel { transition: opacity .01s; }
 }
 

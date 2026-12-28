@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32">
-  <!-- Big red circle -->
-  <circle cx="50" cy="50" r="42" fill="#c0392b"/>
-  <!-- Black wedge (top-right quarter) -->
-  <path d="M 50 50 L 50 8 A 42 42 0 0 1 92 50 Z" fill="#0a0a0a"/>
-  <!-- Diagonal bar -->
-  <rect x="10" y="46" width="80" height="8" fill="#0a0a0a" transform="rotate(-22 50 50)"/>
-  <!-- Inner cream dot -->
-  <circle cx="50" cy="50" r="6" fill="#f2ead3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="32" height="32">
+  <!-- Watch: the still version of src/components/watch-logo.jsx -->
+  <!-- Cream edge, so the mark holds on a dark browser tab -->
+  <circle r="50" fill="#f2ead3"/>
+  <circle r="46" fill="#1a1714"/>
+  <!-- Eye, cut on a slant by the upper lid -->
+  <path d="M-31.68 -4.47L25.88 -18.82A32 32 0 1 1 -31.68 -4.47Z" fill="#f2ead3"/>
+  <circle cx="8" cy="6" r="16.5" fill="#d62828"/>
 </svg>

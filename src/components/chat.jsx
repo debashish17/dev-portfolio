@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { useRoute, LogoMark } from './primitives.jsx';
+import { useRoute } from './primitives.jsx';
+import { SpeechMark } from './speech-mark.jsx';
 import { requestProject } from '../lib/site-bus.js';
 
 // The site's chat. It has no name and does not introduce itself as anything.
@@ -172,6 +173,8 @@ export default function Chat() {
   const [trace, setTrace] = useState(0);
   const [unread, setUnread] = useState(false);
   const [nudge, setNudge] = useState(false);
+  const [hover, setHover] = useState(false);
+  const speaking = typing || Boolean(msgs[msgs.length - 1]?.streaming);
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
@@ -316,12 +319,13 @@ export default function Chat() {
       <button
         className={`ddb-launcher clickable ${open ? 'is-open' : ''}`}
         onClick={() => { setOpen((o) => !o); setUnread(false); }}
+        onPointerEnter={() => setHover(true)}
+        onPointerLeave={() => setHover(false)}
         aria-label={open ? 'Close chat' : 'Open chat'}
         aria-expanded={open}
         data-magnet
       >
-        <span className="ddb-launcher-ring" aria-hidden="true" />
-        {open ? <span className="ddb-launcher-x">×</span> : <LogoMark size={30} />}
+        {open ? <span className="ddb-launcher-x">×</span> : <SpeechMark size={64} talking={hover || nudge || speaking} />}
         {unread && !open && <span className="ddb-launcher-dot" aria-hidden="true" />}
       </button>
 
@@ -336,7 +340,7 @@ export default function Chat() {
       <div className={`ddb-panel ${open ? 'open' : ''}`} role="dialog" aria-label="Chat">
         <header className="ddb-head">
           <div className="ddb-head-id">
-            <span className="ddb-live" aria-hidden="true" />
+            <SpeechMark size={28} talking={speaking} shadow={false} />
             <span className="display">Ask</span>
             <span className="mono ddb-head-sub">RESIDENT AI</span>
           </div>
