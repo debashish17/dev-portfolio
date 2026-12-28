@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { RouteContext, useRoute, CustomCursor, LogoMark, LiveClock } from './components/primitives.jsx';
+import { RouteContext, useRoute, CustomCursor, LiveClock } from './components/primitives.jsx';
+import { WatchMark } from './components/watch-logo.jsx';
 import { initAnalytics, trackPageView } from './lib/analytics.js';
 import { useHotkey } from './lib/hotkeys.js';
 import Loader from './components/loader.jsx';
@@ -104,7 +105,7 @@ function Nav({ route, go, loading }) {
     <>
       <div className="nav-rail">
         <div className="nav-mark clickable" onClick={() => navigate('home')} data-magnet>
-          <LogoMark size={32} />
+          <WatchMark size={36} />
           <div>
             <div className="display" style={{ fontSize: 14, lineHeight: 1 }}>D.D.B</div>
             <div className="mono" style={{ fontSize: 8, opacity: 0.6, letterSpacing: '0.2em' }}>FOLIO 2026</div>
