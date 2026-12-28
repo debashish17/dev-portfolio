@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, useTransform } from 'motion/react';
 import { useRoute, useIsMobile, useMouseParallaxMV, easeOut, clamp, remap, LogoMark, Circle, Bar, Triangle, Wedge, Ring, Halftone, LiveClock, SectionMarker } from '../components/primitives.jsx';
+import Resumes from '../components/resumes.jsx';
 // CONTACT PAGE
 // Big propaganda-style "TRANSMIT" panel with form + contact details
 
@@ -101,7 +102,7 @@ export default function ContactPage() {
         {/* LEFT: contact details */}
         <div style={{ position: 'relative' }}>
           <div className="display contact-title" style={{
-            fontSize: 'clamp(48px, min(8vw, 14vh), 120px)',
+            fontSize: 'clamp(48px, min(8vw, 12vh), 120px)',
             color: 'var(--ink)',
             letterSpacing: '-0.04em',
             lineHeight: 0.85,
@@ -118,8 +119,8 @@ export default function ContactPage() {
             marginBottom: 'clamp(12px, 3.5vh, 32px)',
             textWrap: 'pretty',
           }}>
-            Open to internships, full-time roles, and collaboration on AI &
-            full-stack projects. Pen the message — or reach out direct.
+            Open to full-time software engineering roles — AI, backend or
+            full-stack — and to collaboration. Pen the message, or reach out direct.
           </div>
 
           {/* Contact rows */}
@@ -130,6 +131,7 @@ export default function ContactPage() {
             <ContactRow label="LINKEDIN" value="Dibya Debashish Bhoi" href="https://www.linkedin.com/in/debashish1729/" />
             <ContactRow label="INSTAGRAM" value="@debashish_1719" href="https://instagram.com/debashish_1719" />
           </div>
+          <Resumes />
         </div>
 
         {/* RIGHT: transmission card */}

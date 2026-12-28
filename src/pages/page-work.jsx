@@ -91,22 +91,23 @@ const PROJECTS = [
     liveUrl: 'https://tt-scheduler.vercel.app/',
   },
   {
-    id: 'riverside',
-    repoUrl: 'https://github.com/debashish17/Riverside',
+    id: 'commonplace',
+    repoUrl: 'https://github.com/debashish17/Commonplace',
     no: '05',
-    title: 'COLLAB · LIVE',
-    tag: 'REAL-TIME · MEDIA',
-    desc: 'Multi-participant video sessions that record themselves, in the shape of Riverside.fm. Video travels peer-to-peer; the recording is captured locally so quality does not depend on the call.',
+    title: 'COMMONPLACE',
+    tag: 'AI · REAL-TIME',
+    desc: 'The office that remembers. A shared 3D office for small client-services teams: walk up to people and call them, meet in client rooms, and let the meetings update the records.',
     bullets: [
-      'WebRTC carries the media directly between peers, with Socket.IO handling only signalling.',
-      'The MediaRecorder API captures in the background from session start, then files the result to disk or S3.',
-      'Recordings are organised by project behind JWT auth, over Prisma + PostgreSQL.',
-      'Fully containerised with Docker Compose, including health and metrics endpoints.',
+      'The AI never writes to a record. It proposes, quoting the lines of the meeting it came from, and a person with the right role approves.',
+      'Ask the office a question and every line of the answer cites its source, or it says there is no record of that.',
+      'Who may see what is decided in Postgres by row-level security; the page, the AI and connected assistants meet the same rules.',
+      'A server-authoritative world at 20 ticks a second, calls over LiveKit, and an MCP server so Claude or ChatGPT can work in it.',
     ],
-    stack: ['WebRTC', 'Socket.IO', 'Express', 'Prisma', 'PostgreSQL', 'AWS S3'],
-    metrics: [{ k: 'TRANSPORT', v: 'P2P' }, { k: 'SIGNAL', v: 'WS' }, { k: 'STORE', v: 'S3' }],
+    stack: ['TypeScript', 'React Three Fiber', 'Colyseus', 'Supabase', 'LiveKit', 'MCP'],
+    metrics: [{ k: 'AI EVALS', v: '306/313' }, { k: 'SYNC', v: '20 Hz' }, { k: 'STATUS', v: 'Live' }],
     color: 'var(--ink)',
     accent: 'var(--red)',
+    liveUrl: 'https://commonplace-office.vercel.app',
   },
 ];
 
@@ -121,8 +122,8 @@ const PROJECTS = [
 //
 // Measured in Chrome, Archivo Black at letter-spacing -0.04em (100px sample):
 //   LLM-VUL 4.61em · SITESMITH 5.81em · FLUX 2.76em
-//   TT-SCHEDULER 8.06em · COLLAB · LIVE 7.54em
-// so ~0.67em per cap is the safe upper bound to budget with.
+//   TT-SCHEDULER 8.06em · COMMONPLACE ~8.4em (wide Os and Ms)
+// so ~0.7em per cap of the longest title is the safe upper bound to budget with.
 const LONGEST_TITLE = Math.max(...PROJECTS.map(p => p.title.length));
 
 // COLLAPSED: writing-mode vertical-rl, so the line runs DOWN the card and the
@@ -142,7 +143,7 @@ const V_TITLE_SIZE = LONGEST_TITLE >= 11 ? 'clamp(26px, min(3vw, 5vh), 56px)'
 // A plain vw fraction cannot track that — the -130px offset means the box is
 // 30% of the viewport at 1024 and 38% at 2560 — so the size is expressed as
 // the same affine curve, inner / (LONGEST_TITLE * 0.67em), with ~10% headroom.
-const EXPANDED_TITLE_SIZE = 'clamp(22px, calc(5.2vw - 18px), 96px)';
+const EXPANDED_TITLE_SIZE = 'clamp(22px, calc(5vw - 18px), 96px)';
 
 // The ghost numeral tracked nothing at all: a flat 100/200px, cramped on a
 // 1024 laptop and lost on a 2560 display. It is now the same affine curve as
@@ -304,6 +305,7 @@ function ProjectCard({ project, index, isActive, anyActive, onActivate, onDeacti
         position: 'absolute',
         bottom: 24, left: 24, right: 24,
         pointerEvents: 'none',
+        zIndex: 2, // over the decorative disc, which reaches the copy on short cards
       }}>
         {!expanded ? (
           <div style={isMobile ? {
@@ -473,7 +475,7 @@ function ProjectDetail({ project, onClose }) {
       >× CLOSE</button>
 
       {/* Deconstructed pieces */}
-      <div style={isMobile ? {
+      <div className="work-detail-stage" style={isMobile ? {
         position: 'relative',
         padding: '72px 20px 48px',
         display: 'flex',

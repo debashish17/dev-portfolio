@@ -373,7 +373,7 @@ function Act2Manifesto({ enter, exit, mx, my }) {
           personally. Somewhere in between is where most of my work lives.
         </div>
         <div className="mono" style={{ marginTop: 32, fontSize: 12, opacity: 0.6 }}>
-          VIT-AP · CSE · 2022—<br />RBP Finivis · Full-Stack
+          Software Engineer · Open to work<br />B.Tech CSE · VIT-AP · 2026
         </div>
       </motion.div>
     </motion.div>
@@ -597,7 +597,7 @@ function MobileManifestoSection() {
           personally. Somewhere in between is where most of my work lives.
         </div>
         <div className="mono" style={{ marginTop: 24, fontSize: 11, opacity: 0.6 }}>
-          VIT-AP · CSE · 2022—<br />RBP Finivis · Full-Stack
+          Software Engineer · Open to work<br />B.Tech CSE · VIT-AP · 2026
         </div>
       </div>
     </div>
