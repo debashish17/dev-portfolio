@@ -366,14 +366,11 @@ function Act2Manifesto({ enter, exit, mx, my }) {
           letterSpacing: '-0.02em',
           textWrap: 'pretty',
         }}>
-          I build things, then spend <span style={{ color: 'var(--red)', whiteSpace: 'nowrap' }}>too long</span> making them
-          better than they needed to be. It&rsquo;s a{' '}
-          <span style={{ background: 'var(--ink)', color: 'var(--cream)', padding: '0 6px', whiteSpace: 'nowrap' }}>bad habit</span>{' '}
-          professionally and a <span style={{ textDecoration: 'underline', textDecorationColor: 'var(--red)', textDecorationThickness: 6, whiteSpace: 'nowrap' }}>good one</span>{' '}
-          personally. Somewhere in between is where most of my work lives.
-        </div>
-        <div className="mono" style={{ marginTop: 32, fontSize: 12, opacity: 0.6 }}>
-          Software Engineer · Open to work<br />B.Tech CSE · VIT-AP · 2026
+          A software engineer fascinated by the evolving capabilities of{' '}
+          <span style={{ color: 'var(--red)' }}>artificial intelligence</span> and its practical applications. Driven by{' '}
+          <span style={{ background: 'var(--ink)', color: 'var(--cream)', padding: '0 6px', whiteSpace: 'nowrap' }}>curiosity</span>, experimentation,
+          and a desire to understand the underlying mechanisms, limitations, and opportunities of{' '}
+          <span style={{ textDecoration: 'underline', textDecorationColor: 'var(--red)', textDecorationThickness: 6 }}>intelligent systems</span>.
         </div>
       </motion.div>
     </motion.div>
@@ -590,14 +587,11 @@ function MobileManifestoSection() {
           letterSpacing: '-0.02em',
           textWrap: 'pretty',
         }}>
-          I build things, then spend <span style={{ color: 'var(--red)', whiteSpace: 'nowrap' }}>too long</span> making them
-          better than they needed to be. It&rsquo;s a{' '}
-          <span style={{ background: 'var(--ink)', color: 'var(--cream)', padding: '0 5px', whiteSpace: 'nowrap' }}>bad habit</span>{' '}
-          professionally and a <span style={{ textDecoration: 'underline', textDecorationColor: 'var(--red)', textDecorationThickness: 4, whiteSpace: 'nowrap' }}>good one</span>{' '}
-          personally. Somewhere in between is where most of my work lives.
-        </div>
-        <div className="mono" style={{ marginTop: 24, fontSize: 11, opacity: 0.6 }}>
-          Software Engineer · Open to work<br />B.Tech CSE · VIT-AP · 2026
+          A software engineer fascinated by the evolving capabilities of{' '}
+          <span style={{ color: 'var(--red)' }}>artificial intelligence</span> and its practical applications. Driven by{' '}
+          <span style={{ background: 'var(--ink)', color: 'var(--cream)', padding: '0 5px', whiteSpace: 'nowrap' }}>curiosity</span>, experimentation,
+          and a desire to understand the underlying mechanisms, limitations, and opportunities of{' '}
+          <span style={{ textDecoration: 'underline', textDecorationColor: 'var(--red)', textDecorationThickness: 4 }}>intelligent systems</span>.
         </div>
       </div>
     </div>
