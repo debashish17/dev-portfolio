@@ -23,7 +23,7 @@ const PAGE_TOKENS = {
 };
 
 // Every project lives on the Work page.
-const PROJECT_TOKENS = new Set(['llm-vul', 'sitesmith', 'flux', 'ttsched', 'commonplace']);
+const PROJECT_TOKENS = new Set(['llm-vul', 'sitesmith', 'nuvio', 'ttsched', 'commonplace']);
 
 const LINK_TOKENS = {
   github: 'https://github.com/debashish17',
@@ -36,10 +36,9 @@ const DO_TOKENS = new Set(['confetti']);
 // Everything else renders as inert text. This is the anti-phishing boundary.
 const ALLOWED_HOSTS = new Set([
   'github.com', 'www.linkedin.com', 'instagram.com', 'www.instagram.com',
-  'dibyadebashish.com', 'www.dibyadebashish.com', 'tt-scheduler.vercel.app',
+  'dibyadebashish.com', 'www.dibyadebashish.com',
   'commonplace-office.vercel.app',
-  'pulse-api-l1xa.onrender.com', 'megoforex.com', 'www.megoforex.com',
-  'rbpfinivis.com', 'www.rbpfinivis.com',
+  'pulse-api-l1xa.onrender.com',
 ]);
 
 export function isAllowedUrl(raw) {

@@ -121,7 +121,7 @@ function Exits({ go }) {
             <span className="exit-name">Résumé</span>
             <span aria-hidden="true">→</span>
           </div>
-          <p className="exit-note">Who I am, and three PDFs.</p>
+          <p className="exit-note">Who I am, and a PDF.</p>
         </button>
 
         <button type="button" className="exit-card" onClick={() => go('studio')}>
