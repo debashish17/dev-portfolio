@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring, useTransform, useMotionValue, animate } from 'motion/react';
 import { useIsMobile, easeOut, easeInOut, easeIn, backOut, seg, SectionMarker } from '../components/primitives.jsx';
+import Resumes from '../components/resumes.jsx';
 import { SCROLL_SPRING, POINTER_SPRING, ABOUT_SEGS, aboutCameraTransform } from '../motion/timeline.js';
 
 // ABOUT PAGE - bio, education, summary
@@ -101,27 +102,27 @@ function AboutScene1({ build, exit, mx, my }) {
 
   const squareTransform = useTransform([exit, mx, my], ([ex, x, y]) => {
     const o = seg(ex, 0.05, 0.7, easeIn);
-    return `rotate(-4deg) translate(calc(-70px - ${o * 70}vw), -60px) translate(${x}px, ${y}px) translateZ(0px)`;
+    return `rotate(-4deg) translate(calc(-70 * var(--u) - ${o * 70}vw), calc(-60 * var(--u))) translate(${x}px, ${y}px)`;
   });
   const discTransform = useTransform([exit, mx, my], ([ex, x, y]) => {
     const o = seg(ex, 0, 0.65, easeIn);
-    return `translate(140px, 130px) translate(${x * 2}px, ${y * 2}px) translateZ(40px) scale(${1 - o})`;
+    return `translate(calc(100 * var(--u)), calc(120 * var(--u))) translate(${x * 2}px, ${y * 2}px) scale(${1 - o})`;
   });
   const stripTransform = useTransform(exit, (ex) => {
     const o = seg(ex, 0.1, 0.75, easeIn);
-    return `translate(calc(-160px - ${o * 55}vw), 0px) translateZ(80px)`;
+    return `translate(calc(-160 * var(--u) - ${o * 55}vw), 0px)`;
   });
   const svgTransform = useTransform(exit, (ex) => {
     const o = seg(ex, 0.15, 0.85, easeIn);
-    return `translate(20px, ${-o * 130}vh) translateZ(120px)`;
+    return `translate(calc(20 * var(--u)), ${-o * 130}vh)`;
   });
   const photoTransform = useTransform([exit, mx, my], ([ex, x, y]) => {
     const o = seg(ex, 0.1, 0.9, easeIn);
-    return `translate(-44%, calc(-52% - ${o * 150}vh)) rotate(${-1.5 - o * 8}deg) translate(${x * 1.5}px, ${y * 1.5}px) translateZ(160px)`;
+    return `translate(-44%, calc(-52% - ${o * 150}vh)) rotate(${-1.5 - o * 8}deg) translate(${x * 1.5}px, ${y * 1.5}px)`;
   });
   const plateTransform = useTransform(exit, (ex) => {
     const o = seg(ex, 0, 0.6, easeIn);
-    return `translateZ(200px) rotate(-4deg) translateY(${o * 60}vh)`;
+    return `rotate(-4deg) translateY(${o * 60}vh)`;
   });
   const idColTransform = useTransform([build, exit], ([b, ex]) => {
     const o = seg(ex, 0.08, 0.8, easeIn);
@@ -130,29 +131,33 @@ function AboutScene1({ build, exit, mx, my }) {
 
   return (
     <motion.div style={{
-      position: 'absolute', inset: 0,
+      // The sticky frame is 100vh but the stage starts below the 56px nav, so
+      // the last 56px are never on screen; centre in what is visible.
+      position: 'absolute', inset: '0 0 56px 0',
       display: 'grid',
       gridTemplateColumns: '0.9fr 1.1fr',
       transformStyle: 'preserve-3d',
       visibility,
     }} className="about-scene1-grid">
-      {/* Left: portrait collage */}
-      <div style={{
+      {/* Left: portrait collage. Deliberately flat (no preserve-3d): with real
+          translateZ depths the disc painted over the ID column's text. Every
+          dimension is a multiple of --u (styles.css), which keeps the collage
+          inside its own column at any viewport. */}
+      <div className="about-collage" style={{
         position: 'relative',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transformStyle: 'preserve-3d',
       }}>
         {/* Big black square — peeks top-left */}
         <motion.div style={{
           position: 'absolute',
-          width: 320, height: 420,
+          width: 'calc(320 * var(--u))', height: 'calc(420 * var(--u))',
           background: 'var(--ink)',
           transform: squareTransform,
         }} />
         {/* Red circle — bleeds bottom-right */}
         <motion.div style={{
           position: 'absolute',
-          width: 460, height: 460,
+          width: 'calc(420 * var(--u))', height: 'calc(420 * var(--u))',
           background: 'var(--red)',
           borderRadius: '50%',
           transform: discTransform,
@@ -160,7 +165,7 @@ function AboutScene1({ build, exit, mx, my }) {
         {/* Halftone strip — bleeds left edge */}
         <motion.div style={{
           position: 'absolute',
-          width: 180, height: 460,
+          width: 'calc(180 * var(--u))', height: 'calc(460 * var(--u))',
           backgroundImage: 'radial-gradient(circle, var(--ink) 1.4px, transparent 2px)',
           backgroundSize: '7px 7px',
           transform: stripTransform,
@@ -169,7 +174,7 @@ function AboutScene1({ build, exit, mx, my }) {
         {/* Portrait silhouette - abstract head shape */}
         <motion.svg viewBox="0 0 200 260" style={{
           position: 'relative',
-          width: 280, height: 360,
+          width: 'calc(280 * var(--u))', height: 'calc(360 * var(--u))',
           transform: svgTransform,
         }}>
           {/* Stylized head */}
@@ -191,7 +196,7 @@ function AboutScene1({ build, exit, mx, my }) {
         {/* Real photo — stacked on top of shapes */}
         <motion.div style={{
           position: 'absolute',
-          width: 340, height: 460,
+          width: 'calc(340 * var(--u))', height: 'calc(460 * var(--u))',
           top: '50%', left: '50%',
           transform: photoTransform,
           border: '5px solid var(--ink)',
@@ -229,10 +234,10 @@ function AboutScene1({ build, exit, mx, my }) {
       </div>
 
       {/* Right: identification */}
-      <motion.div style={{
-        padding: '80px 48px',
-        display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        gap: 20,
+      <motion.div className="about-id" style={{
+        padding: 'clamp(24px, 6vh, 64px) 48px',
+        display: 'flex', flexDirection: 'column', justifyContent: 'safe center',
+        gap: 'clamp(8px, 2vh, 20px)',
         transform: idColTransform,
         zIndex: 5,
         overflowY: 'auto',
@@ -254,34 +259,38 @@ function AboutScene1({ build, exit, mx, my }) {
           display: 'grid',
           gridTemplateColumns: '120px 1fr',
           gap: '8px 16px',
-          marginTop: 16,
+          marginTop: 'clamp(0px, 1.4vh, 16px)',
           fontFamily: 'JetBrains Mono, monospace',
           fontSize: 13,
         }}>
           <div className="label">ROLE</div>
-          <div>FULL-STACK · AI / ML</div>
+          <div>SOFTWARE ENGINEER</div>
+          <div className="label">FOCUS</div>
+          <div>AI SYSTEMS · BACKEND · FULL-STACK</div>
           <div className="label">BASE</div>
           <div>SUNDERGARH, ODISHA · IN</div>
-          <div className="label">UNIT</div>
-          <div>VIT-AP UNIVERSITY</div>
-          <div className="label">FIELD</div>
-          <div>B.TECH COMPUTER SCIENCE</div>
-          <div className="label">ACTIVE</div>
-          <div>2022 — 2026</div>
+          <div className="label">DEGREE</div>
+          <div>B.TECH COMPUTER SCIENCE · VIT-AP</div>
+          <div className="label">GRADUATED</div>
+          <div>NOVEMBER 2026</div>
+          <div className="label">STATUS</div>
+          <div style={{ color: 'var(--red)', fontWeight: 700 }}>OPEN FOR WORK</div>
         </div>
 
         <div style={{
-          marginTop: 16,
+          marginTop: 'clamp(0px, 1.4vh, 16px)',
           fontSize: 16,
           lineHeight: 1.5,
-          maxWidth: 480,
+          maxWidth: 520,
           color: 'var(--ink)',
           textWrap: 'pretty',
         }}>
-          Computer Science undergraduate building applied ML systems and
-          production web platforms. Full-Stack Developer
-          at <strong>RBP Finivis</strong>, shipping real-time financial workflows.
+          A curious and adaptable software engineer with a broad interest in
+          computer science and emerging technologies. I enjoy building systems
+          from the ground up, exploring unfamiliar problem domains, and
+          translating complex ideas into practical solutions.
         </div>
+        <Resumes />
       </motion.div>
     </motion.div>
   );
@@ -307,7 +316,7 @@ function AboutScene2({ enter, exit }) {
   const edu = [
     { year: '2019', period: '2017 — 2019', school: 'ST. THERESA ENGLISH', level: 'ICSE · X', color: 'var(--ochre)' },
     { year: '2021', period: '2019 — 2021', school: 'ODM PUBLIC SCHOOL', level: 'CBSE · XII', color: 'var(--ink)' },
-    { year: '2026', period: '2022 — 2026', school: 'VIT-AP UNIVERSITY', level: 'B.TECH CSE', color: 'var(--red)' },
+    { year: '2026', period: '2022 — NOV 2026', school: 'VIT-AP UNIVERSITY', level: 'B.TECH CSE · GRADUATED', color: 'var(--red)' },
   ];
 
   return (
@@ -337,7 +346,7 @@ function AboutScene2({ enter, exit }) {
         display: 'grid',
         gridTemplateColumns: 'repeat(3, 1fr)',
         gap: 24,
-        maxWidth: 1100,
+        maxWidth: 1400,
       }} className="about-edu-grid">
         {/* Timeline bar */}
         <motion.div style={{
@@ -434,7 +443,7 @@ function AboutScene3({ enter, isMobile }) {
         gridTemplateColumns: '1fr 1.05fr',
         gap: 40,
         alignItems: 'center',
-        maxWidth: 1280,
+        maxWidth: 1400,
       }} className="about-exp-grid">
         {/* Left: the employer — licence, role, stack */}
         <motion.div className="about-exp-left" style={{
@@ -463,11 +472,11 @@ function AboutScene3({ enter, isMobile }) {
             RBI-LICENSED FFMC · CHG. FFMC 0297/2023
           </div>
           <div style={{ fontSize: 13.5, lineHeight: 1.6, opacity: 0.85 }}>
-            I build the production forex stack in <strong>React + NestJS + PostgreSQL</strong> —
+            I built and maintained the production forex stack in <strong>React + NestJS + PostgreSQL</strong> —
             integrating live rate vendors, payment gateways and third-party forex data
-            providers, and designing REST APIs and schemas for real-time transaction
+            providers, and designed REST APIs and schemas for real-time transaction
             workflows. Regulated money movement, so correctness and auditability
-            outrank cleverness.
+            outranked cleverness.
           </div>
           <div className="mono" style={{ fontSize: 10, marginTop: 20, color: 'var(--ochre)', letterSpacing: '0.14em' }}>
             TWO PRODUCTS IN PRODUCTION →

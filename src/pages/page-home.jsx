@@ -116,6 +116,14 @@ function Exits({ go }) {
           <p className="exit-note">Five projects, built alone.</p>
         </button>
 
+        <button type="button" className="exit-card" onClick={() => go('about')}>
+          <div className="exit-row">
+            <span className="exit-name">Résumé</span>
+            <span aria-hidden="true">→</span>
+          </div>
+          <p className="exit-note">Who I am, and three PDFs.</p>
+        </button>
+
         <button type="button" className="exit-card" onClick={() => go('studio')}>
           <div className="exit-row">
             <span className="exit-name">Studio</span>

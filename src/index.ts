@@ -34,6 +34,13 @@ const server = serve({
       return new Response(Bun.file(`uploads/${file}`));
     },
 
+    // Résumés — copied into dist/ from public/ by the build.
+    "/resume/:file": async (req) => {
+      const file = req.params.file;
+      if (!/^[A-Za-z_]+\.pdf$/.test(file)) return new Response("no", { status: 404 });
+      return new Response(Bun.file(`public/resume/${file}`));
+    },
+
     // Hero assets — the frame sequence and the art plate. In production these
     // are copied into dist/ by build.ts and served straight off the CDN; in dev
     // they come from public/. Without these two routes the SPA catch-all below

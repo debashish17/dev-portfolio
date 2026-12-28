@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, useTransform } from 'motion/react';
 import { useRoute, useIsMobile, useMouseParallaxMV, easeOut, clamp, remap, LogoMark, Circle, Bar, Triangle, Wedge, Ring, Halftone, LiveClock, SectionMarker } from '../components/primitives.jsx';
+import Resumes from '../components/resumes.jsx';
 // CONTACT PAGE
 // Big propaganda-style "TRANSMIT" panel with form + contact details
 
@@ -52,11 +53,6 @@ export default function ContactPage() {
     <div className="paper-bg" style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       <div className="grid-overlay" />
 
-      {/* Header */}
-      <div className="contact-page-header" style={{ position: 'absolute', top: 'var(--pad-y)', left: 'var(--pad-x)', zIndex: 5 }}>
-        <div className="label folio-kicker">FOLIO № V · TRANSMIT</div>
-      </div>
-
       {/* Background giant ring */}
       <motion.div className="contact-decor-ring" style={{
         position: 'absolute',
@@ -85,7 +81,7 @@ export default function ContactPage() {
         textAlign: 'center',
       }}>
         <div className="display contact-bg-title" style={{
-          fontSize: 'clamp(140px, 20vw, 320px)',
+          fontSize: '15vw',
           color: 'var(--ink)',
           letterSpacing: '-0.06em',
           lineHeight: 0.85,
@@ -95,19 +91,18 @@ export default function ContactPage() {
         </div>
       </div>
 
+      {/* Content scrolls over the fixed artwork; when it fits, it centres. */}
+      <div className="contact-scroll">
+      <div className="contact-page-header">
+        <div className="label folio-kicker">FOLIO № V · TRANSMIT</div>
+      </div>
+
       {/* Two column layout */}
-      <div className="contact-grid" style={{
-        position: 'absolute',
-        top: 100, bottom: 80, left: 'var(--pad-x)', right: 'var(--pad-x)',
-        display: 'grid',
-        gridTemplateColumns: '1.1fr 1fr',
-        gap: 'clamp(32px, 5vw, 64px)',
-        alignItems: 'center',
-      }}>
+      <div className="contact-grid">
         {/* LEFT: contact details */}
         <div style={{ position: 'relative' }}>
-          <div className="display" style={{
-            fontSize: 'clamp(60px, 8vw, 120px)',
+          <div className="display contact-title" style={{
+            fontSize: 'clamp(48px, min(8vw, 12vh), 120px)',
             color: 'var(--ink)',
             letterSpacing: '-0.04em',
             lineHeight: 0.85,
@@ -121,11 +116,11 @@ export default function ContactPage() {
             fontSize: 17,
             lineHeight: 1.5,
             maxWidth: 480,
-            marginBottom: 32,
+            marginBottom: 'clamp(12px, 3.5vh, 32px)',
             textWrap: 'pretty',
           }}>
-            Open to internships, full-time roles, and collaboration on AI &
-            full-stack projects. Pen the message — or reach out direct.
+            Open to full-time software engineering roles — AI, backend or
+            full-stack — and to collaboration. Pen the message, or reach out direct.
           </div>
 
           {/* Contact rows */}
@@ -136,6 +131,7 @@ export default function ContactPage() {
             <ContactRow label="LINKEDIN" value="Dibya Debashish Bhoi" href="https://www.linkedin.com/in/debashish1729/" />
             <ContactRow label="INSTAGRAM" value="@debashish_1719" href="https://instagram.com/debashish_1719" />
           </div>
+          <Resumes />
         </div>
 
         {/* RIGHT: transmission card */}
@@ -154,7 +150,7 @@ export default function ContactPage() {
             position: 'relative',
             background: 'var(--ink)',
             color: 'var(--cream)',
-            padding: 40,
+            padding: 'clamp(20px, 4.5vh, 40px) clamp(24px, 3vw, 40px)',
             border: '3px solid var(--ink)',
           }}>
             {/* Corner block */}
@@ -167,7 +163,7 @@ export default function ContactPage() {
             }} />
 
             <div className="label" style={{ color: 'var(--ochre)', marginBottom: 8 }}>· TRANSMISSION FORM ·</div>
-            <div className="display" style={{ fontSize: 36, marginBottom: 24, letterSpacing: '-0.02em' }}>
+            <div className="display" style={{ fontSize: 36, marginBottom: 'clamp(10px, 2.6vh, 24px)', letterSpacing: '-0.02em' }}>
               SEND<span style={{ color: 'var(--red)' }}>.</span>
             </div>
 
@@ -202,7 +198,7 @@ export default function ContactPage() {
                 `}</style>
               </div>
             ) : (
-              <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(8px, 1.8vh, 16px)' }}>
                 <Field
                   label="DESIGNATION"
                   value={form.name}
@@ -260,8 +256,8 @@ export default function ContactPage() {
             )}
 
             <div style={{
-              marginTop: 24,
-              paddingTop: 20,
+              marginTop: 'clamp(12px, 2.6vh, 24px)',
+              paddingTop: 'clamp(10px, 2.2vh, 20px)',
               borderTop: '1px solid rgba(242,234,211,0.15)',
               display: 'flex', justifyContent: 'space-between',
             }}>
@@ -274,6 +270,7 @@ export default function ContactPage() {
             </div>
           </div>
         </motion.div>
+      </div>
       </div>
     </div>
   );
@@ -292,7 +289,7 @@ function ContactRow({ label, value, href }) {
         gridTemplateColumns: '90px 1fr 24px',
         alignItems: 'center',
         gap: 16,
-        padding: '14px 0',
+        padding: 'clamp(8px, 1.6vh, 14px) 0',
         borderBottom: '1px solid rgba(10,10,10,0.15)',
         textDecoration: 'none',
         color: 'var(--ink)',
